@@ -5,6 +5,9 @@ Cada rota de EXAMPLE_ROUTES tem, no README, uma linha "`GET <rota>`" seguida de 
 primeiros itens da resposta. O bloco é achado pela rota, não pelo número da seção. Os exemplos hipotéticos e os
 das outras rotas ficam de fora.
 
+As rotas de SELECTED_ROUTES também têm bloco com valores reais, mas com itens escolhidos à mão: o script não os
+reescreve, e os testes conferem que cada item do bloco existe igual na resposta da rota.
+
 Uso, na raiz do projeto (depois de adicionar uma Corrida):
 
     python -X utf8 -m scripts.readme_examples
@@ -22,6 +25,11 @@ EXAMPLE_ROUTES = (
     "/load/2026/standings/teams",
     "/load/2026/prediction/drivers",
     "/load/2026/prediction/teams",
+)
+
+SELECTED_ROUTES = (
+    "/load/2026/super-license",
+    "/load/2026/punishments",
 )
 
 

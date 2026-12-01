@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.readme_examples import EXAMPLE_ROUTES, find_example, render, rewrite_examples
+from scripts.readme_examples import EXAMPLE_ROUTES, SELECTED_ROUTES, find_example, render, rewrite_examples
 
 README = Path(__file__).resolve().parents[1] / "README.md"
 UPDATE_COMMAND = "python -X utf8 -m scripts.readme_examples"
@@ -17,6 +17,17 @@ def test_exemplo_do_readme_bate_com_a_resposta_da_rota(client, route):
     assert items == client.get(route).json()[:len(items)], (
         f"o exemplo de {route} no README difere da API; atualize com: {UPDATE_COMMAND}"
     )
+
+
+@pytest.mark.parametrize("route", SELECTED_ROUTES)
+def test_exemplo_escolhido_do_readme_existe_na_resposta_da_rota(client, route):
+    _, _, items = find_example(README.read_text(encoding="utf-8"), route)
+    assert items, f"o exemplo de {route} no README está vazio"
+    response = client.get(route).json()
+    for item in items:
+        assert item in response, (
+            f"o item {item} do exemplo de {route} no README difere da API; copie à mão o item atual da resposta"
+        )
 
 
 def test_script_reescreve_os_exemplos_sem_mudar_o_readme_em_dia(client):
