@@ -389,10 +389,10 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do C
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
     "initial_points": 12,
-    "deducted_points": 5,
-    "remaining_points": 7,
-    "punishments_count": 3,
-    "status": "Atencao"
+    "deducted_points": 8,
+    "remaining_points": 4,
+    "punishments_count": 5,
+    "status": "Alerta Critico"
   },
   {
     "driver_id": 8,
@@ -408,7 +408,7 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do C
 ]
 ```
 
-Um piloto com o saldo em 0 ou menos aparece com `status` `Suspenso` (Suspensão a cumprir) ou `Suspensao cumprida`; nos dados atuais, nenhum piloto chegou a zerar a Superlicença. Um exemplo hipotético: se o Gabriel perdesse mais 7 pontos na última Corrida disputada, a linha dele ficaria assim até a próxima Corrida disputada, quando o `status` passaria a `Suspensao cumprida` (o saldo continua em 0):
+Um piloto com o saldo em 0 ou menos aparece com `status` `Suspenso` (Suspensão a cumprir) ou `Suspensao cumprida`; nos dados atuais, nenhum piloto chegou a zerar a Superlicença. Um exemplo hipotético: se o Gabriel perdesse mais 4 pontos na última Corrida disputada, a linha dele ficaria assim até a próxima Corrida disputada, quando o `status` passaria a `Suspensao cumprida` (o saldo continua em 0):
 
 ```json
 {
@@ -419,7 +419,7 @@ Um piloto com o saldo em 0 ou menos aparece com `status` `Suspenso` (Suspensão 
   "initial_points": 12,
   "deducted_points": 12,
   "remaining_points": 0,
-  "punishments_count": 4,
+  "punishments_count": 6,
   "status": "Suspenso"
 }
 ```

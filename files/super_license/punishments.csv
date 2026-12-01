@@ -8,3 +8,7 @@ season_year,driver_id,race_id,deduction_points,penalty_reason
 2026,3,23,2,Atraso no procedimento de início da sessão
 2026,3,24,3,Causou uma colisão
 2026,8,24,1,Direção perigosa
+2026,2,29,2,Atraso no procedimento de início da sessão
+2026,2,29,1,Não respeitar bandeira azul
+2026,4,29,1,Não respeitar bandeira azul
+2026,3,29,3,Direção perigosa & Causou uma colisão
