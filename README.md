@@ -282,7 +282,7 @@ Superlicença, punições e Chance de título (as quatro últimas rotas da tabel
 
 ## Exemplos de Uso e Respostas
 
-Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP de Las Vegas).
+Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do Catar).
 
 ### 1. Informações da API
 `GET /`
@@ -290,7 +290,7 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP de L
 ```json
 {
   "name": "Tiltados API",
-  "version": "v2.26.1123",
+  "version": "v2.26.1201",
   "seasons": [
     2025,
     2026
@@ -333,11 +333,11 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP de L
     "driver_name": "Matheus",
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 461,
+    "points": 479,
     "wins": 11,
     "sprint_wins": 2,
-    "podiums": 24,
-    "races": 26
+    "podiums": 25,
+    "races": 27
   },
   {
     "position": 2,
@@ -345,11 +345,11 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP de L
     "driver_name": "Yohan",
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 375,
-    "wins": 6,
+    "points": 400,
+    "wins": 7,
     "sprint_wins": 3,
-    "podiums": 19,
-    "races": 26
+    "podiums": 20,
+    "races": 27
   }
 ]
 ```
@@ -363,17 +363,17 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP de L
     "position": 1,
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 666,
+    "points": 699,
     "wins": 11,
-    "podiums": 29
+    "podiums": 31
   },
   {
     "position": 2,
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 537,
-    "wins": 6,
-    "podiums": 21
+    "points": 562,
+    "wins": 7,
+    "podiums": 22
   }
 ]
 ```
@@ -465,7 +465,7 @@ Cada punição precisa apontar para um `driver_id` com Sessão disputada na temp
 ### 7. Chance de Título dos Pilotos (2026)
 `GET /load/2026/prediction/drivers`
 
-Valores após o GP de Las Vegas, com 2 Corridas pendentes (os 3 primeiros da lista):
+Valores após o GP do Catar, com 1 Corrida pendente (os 3 primeiros da lista):
 
 ```json
 [
@@ -475,12 +475,12 @@ Valores após o GP de Las Vegas, com 2 Corridas pendentes (os 3 primeiros da lis
     "driver_name": "Matheus",
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 461,
-    "max_points": 511,
+    "points": 479,
+    "max_points": 504,
     "status": "Campeao",
     "championship_probability": 100.0,
-    "expected_points": 503.0,
-    "probability_reason": "Nenhum rival alcança mais os seus 461 pontos: o mais próximo, Yohan, chega a no máximo 425."
+    "expected_points": 499.9,
+    "probability_reason": "Nenhum rival alcança mais os seus 479 pontos: o mais próximo, Yohan, chega a no máximo 425."
   },
   {
     "position": 2,
@@ -488,12 +488,12 @@ Valores após o GP de Las Vegas, com 2 Corridas pendentes (os 3 primeiros da lis
     "driver_name": "Yohan",
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 375,
+    "points": 400,
     "max_points": 425,
     "status": "Eliminado",
     "championship_probability": 0.0,
-    "expected_points": 408.6,
-    "probability_reason": "Mesmo vencendo as 2 Sessões pendentes, chega a no máximo 425 pontos, abaixo dos 461 de Matheus."
+    "expected_points": 417.1,
+    "probability_reason": "Mesmo vencendo a única Sessão pendente, chega a no máximo 425 pontos, abaixo dos 479 de Matheus."
   },
   {
     "position": 3,
@@ -502,21 +502,21 @@ Valores após o GP de Las Vegas, com 2 Corridas pendentes (os 3 primeiros da lis
     "team_id": 6,
     "team_name": "Mercedes-AMG Petronas",
     "points": 250,
-    "max_points": 300,
+    "max_points": 275,
     "status": "Eliminado",
     "championship_probability": 0.0,
-    "expected_points": 272.0,
-    "probability_reason": "Mesmo vencendo as 2 Sessões pendentes, chega a no máximo 300 pontos, abaixo dos 461 de Matheus."
+    "expected_points": 260.5,
+    "probability_reason": "Mesmo vencendo a única Sessão pendente, chega a no máximo 275 pontos, abaixo dos 479 de Matheus."
   }
 ]
 ```
 
-Matheus é `Campeao` pela matemática desde o GP de São Paulo: nem vencendo as 2 Corridas pendentes Yohan passa dos 461 pontos dele.
+Matheus é `Campeao` pela matemática desde o GP de São Paulo: nem vencendo a única Corrida pendente Yohan passa dos 479 pontos dele.
 
 ### 8. Chance de Título dos Construtores (2026)
 `GET /load/2026/prediction/teams`
 
-Valores após o GP de Las Vegas (os 2 primeiros da lista):
+Valores após o GP do Catar (os 2 primeiros da lista):
 
 ```json
 [
@@ -524,28 +524,28 @@ Valores após o GP de Las Vegas (os 2 primeiros da lista):
     "position": 1,
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 666,
-    "max_points": 752,
+    "points": 699,
+    "max_points": 742,
     "status": "Campeao",
     "championship_probability": 100.0,
-    "expected_points": 725.5,
-    "probability_reason": "Nenhuma equipe alcança mais os seus 666 pontos: a mais próxima, Red Bull, chega a no máximo 623."
+    "expected_points": 729.0,
+    "probability_reason": "Nenhuma equipe alcança mais os seus 699 pontos: a mais próxima, Red Bull, chega a no máximo 605."
   },
   {
     "position": 2,
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 537,
-    "max_points": 623,
+    "points": 562,
+    "max_points": 605,
     "status": "Eliminado",
     "championship_probability": 0.0,
-    "expected_points": 584.2,
-    "probability_reason": "Mesmo fazendo 1º e 2º nas 2 Sessões pendentes, chega a no máximo 623 pontos, abaixo dos 666 da Visa Cash App Racing Bulls."
+    "expected_points": 585.6,
+    "probability_reason": "Mesmo fazendo 1º e 2º na única Sessão pendente, chega a no máximo 605 pontos, abaixo dos 699 da Visa Cash App Racing Bulls."
   }
 ]
 ```
 
-Com o GP de Las Vegas, a Visa Cash App Racing Bulls é `Campeao` de Construtores pela matemática: nem com 1º e 2º nas 2 Corridas pendentes a Red Bull passa dos 666 pontos dela.
+A Visa Cash App Racing Bulls é `Campeao` de Construtores pela matemática desde o GP de Las Vegas: nem com 1º e 2º na única Corrida pendente a Red Bull passa dos 699 pontos dela.
 
 ## Estrutura do Projeto
 
