@@ -114,6 +114,8 @@ Os exemplos com valores reais de "Exemplos de Uso e Respostas" (Classificação 
 python -X utf8 -m scripts.readme_examples
 ```
 
+Os exemplos de Superlicença e de punições de 2026 mostram pilotos escolhidos à mão, não os primeiros da lista: o script não os reescreve, e o teste falha quando um item do bloco não aparece igual na resposta da rota. Depois de registrar uma punição, copie o item atual da resposta.
+
 Um dos testes exige que toda Sessão de `files/2026/` (nos nomes dos arquivos e no Calendário) esteja no Cadastro de Sessões (`files/sessions.csv`). Ao adicionar um GP novo, ou uma Sprint num GP que não tinha, cadastre a Sessão antes.
 
 ## Atualização Automática dos Dados
