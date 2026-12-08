@@ -75,10 +75,9 @@ def test_pilotos_trazem_situacao_e_chance_de_titulo(client):
     rows = by_name(response.json())
 
     assert all(set(row) == DRIVER_FIELDS for row in rows.values())
-    # Após o GP do Catar: Matheus 461 + 18 = 479 x Yohan 375 + 25 = 400, com 1 Corrida (25 pts) em jogo
-    assert rows["Matheus"]["points"] == 479
-    assert rows["Matheus"]["max_points"] == 504
-    assert rows["Yohan"]["max_points"] == 425
+    # Após o GP de Abu Dhabi, última Sessão: Matheus 479 + 25 = 504 x Yohan 400 + 18 = 418, sem pontos em jogo
+    assert rows["Matheus"]["points"] == rows["Matheus"]["max_points"] == 504
+    assert rows["Yohan"]["points"] == rows["Yohan"]["max_points"] == 418
     assert rows["Matheus"]["status"] == "Campeao"
     assert rows["Matheus"]["championship_probability"] == 100
     for name, row in rows.items():
@@ -87,24 +86,18 @@ def test_pilotos_trazem_situacao_e_chance_de_titulo(client):
             assert row["championship_probability"] == 0
 
 
-def test_motivo_do_piloto_eliminado(client):
-    # Douglas 250 (não correu em Las Vegas nem no Catar), que com 25 chega a 275, abaixo dos 479 do líder Matheus
+def test_empate_na_posicao_final_apos_o_gp_de_abu_dhabi(client):
+    # Paulo 222 + 10 = 232 e Gabriel 220 + 12 = 232, ambos NC em Abu Dhabi: empatam em pontos, vitórias e pódios
     rows = by_name(client.get(DRIVERS).json())
 
-    assert rows["Douglas"]["probability_reason"] == (
-        "Mesmo vencendo a única Sessão pendente, chega a no máximo 275 pontos, abaixo dos 479 de Matheus."
+    assert rows["Paulo"]["position"] == 5 and rows["Gabriel"]["position"] == 6
+    assert rows["Paulo"]["probability_reason"] == (
+        "Terminou em 5º, 272 pontos atrás de Matheus. Empatou em pontos, vitórias e pódios com Gabriel "
+        "e venceu no desempate por ter mais 3ºs lugares em Corridas."
     )
-
-
-def test_motivo_do_campeao_antecipado_apos_o_gp_do_catar(client):
-    # Yohan 400 + 25 = 425, abaixo dos 479 de Matheus
-    rows = by_name(client.get(DRIVERS).json())
-
-    assert rows["Matheus"]["probability_reason"] == (
-        "Nenhum rival alcança mais os seus 479 pontos: o mais próximo, Yohan, chega a no máximo 425."
-    )
-    assert rows["Yohan"]["probability_reason"] == (
-        "Mesmo vencendo a única Sessão pendente, chega a no máximo 425 pontos, abaixo dos 479 de Matheus."
+    assert rows["Gabriel"]["probability_reason"] == (
+        "Terminou em 6º, 272 pontos atrás de Matheus. Empatou em pontos, vitórias e pódios com Paulo "
+        "e perdeu no desempate por ter menos 3ºs lugares em Corridas."
     )
 
 
@@ -175,10 +168,11 @@ def test_sem_sessoes_pendentes_o_lider_e_campeao(client, data_dir):
         assert row["max_points"] == row["points"] == row["expected_points"]
         if row["driver_name"] != "Matheus":
             assert row["status"] == "Eliminado"
-    # Matheus 479, Yohan 400, Douglas 250
-    assert rows["Matheus"]["probability_reason"] == "Terminou a temporada em 1º, com 479 pontos."
-    assert rows["Yohan"]["probability_reason"] == "Terminou em 2º, 79 pontos atrás de Matheus."
-    assert rows["Douglas"]["probability_reason"] == "Terminou em 3º, 229 pontos atrás de Matheus."
+    # Matheus 504, Yohan 418, Bryan 263, Douglas 250 (não correu nas 3 últimas Corridas)
+    assert rows["Matheus"]["probability_reason"] == "Terminou a temporada em 1º, com 504 pontos."
+    assert rows["Yohan"]["probability_reason"] == "Terminou em 2º, 86 pontos atrás de Matheus."
+    assert rows["Bryan"]["probability_reason"] == "Terminou em 3º, 241 pontos atrás de Matheus."
+    assert rows["Douglas"]["probability_reason"] == "Terminou em 4º, 254 pontos atrás de Matheus."
 
 
 def test_motivo_de_posicao_final_decidida_no_desempate_por_vitorias(client, data_dir):
@@ -434,9 +428,10 @@ def test_mesmos_dados_dao_a_mesma_resposta(client, data_dir):
 
 
 def test_resultado_novo_atualiza_a_chance_de_titulo(client, data_dir):
+    # A temporada real acabou: uma Sessão do Cadastro fora do Calendário entra como pendente
+    write_calendar(data_dir, calendar_rows(data_dir) + [("italia", "race", "2026-12-13")])
     before = by_name(client.get(DRIVERS).json())
-    local, session_type, date = pending_sessions(data_dir)[0]
-    write_session(data_dir, f"{local}_{session_type}_{date.replace('-', '')}.csv", [
+    write_session(data_dir, "italia_race_20261213.csv", [
         (1, "Yohan", "Red Bull", 1),
         (2, "Erick", "Red Bull", 2),
         (7, "Matheus", "Visa Cash App Racing Bulls", 7),
@@ -460,9 +455,9 @@ def test_equipes_trazem_situacao_e_chance_de_titulo(client):
     rows = by_name(response.json(), key="team_name")
 
     assert all(set(row) == TEAM_FIELDS for row in rows.values())
-    # Racing Bulls 666 + 18 + 15 = 699 x Red Bull 537 + 25 = 562, com 25 + 18 = 43 pts em jogo
-    assert rows["Visa Cash App Racing Bulls"]["max_points"] == 699 + 43
-    assert rows["Red Bull"]["max_points"] == 562 + 43
+    # Após o GP de Abu Dhabi: Racing Bulls 699 + 25 + 12 = 736 x Red Bull 562 + 18 = 580, sem pontos em jogo
+    assert rows["Visa Cash App Racing Bulls"]["points"] == rows["Visa Cash App Racing Bulls"]["max_points"] == 736
+    assert rows["Red Bull"]["points"] == rows["Red Bull"]["max_points"] == 580
     assert rows["Visa Cash App Racing Bulls"]["status"] == "Campeao"
     assert rows["Visa Cash App Racing Bulls"]["championship_probability"] == 100
     for name, row in rows.items():
@@ -621,10 +616,10 @@ def test_construtores_sem_sessoes_pendentes(client, data_dir):
     assert rows[0]["status"] == "Campeao" and rows[0]["championship_probability"] == 100
     assert all(row["status"] == "Eliminado" for row in rows[1:])
     assert all(row["max_points"] == row["points"] == row["expected_points"] for row in rows)
-    # Racing Bulls 699 x Red Bull 562
-    assert rows[0]["probability_reason"] == "Terminou a temporada em 1º, com 699 pontos."
+    # Racing Bulls 736 x Red Bull 580
+    assert rows[0]["probability_reason"] == "Terminou a temporada em 1º, com 736 pontos."
     assert rows[1]["team_name"] == "Red Bull"
-    assert rows[1]["probability_reason"] == "Terminou em 2º, 137 pontos atrás da Visa Cash App Racing Bulls."
+    assert rows[1]["probability_reason"] == "Terminou em 2º, 156 pontos atrás da Visa Cash App Racing Bulls."
 
 
 def test_construtores_mesmos_dados_dao_a_mesma_resposta(client, data_dir):
