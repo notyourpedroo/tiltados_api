@@ -284,7 +284,7 @@ Superlicença, punições e Chance de título (as quatro últimas rotas da tabel
 
 ## Exemplos de Uso e Respostas
 
-Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do Catar).
+Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP de Abu Dhabi).
 
 ### 1. Informações da API
 `GET /`
@@ -292,7 +292,7 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do C
 ```json
 {
   "name": "Tiltados API",
-  "version": "v2.26.1201",
+  "version": "v2.26.1208",
   "seasons": [
     2025,
     2026
@@ -335,11 +335,11 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do C
     "driver_name": "Matheus",
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 479,
-    "wins": 11,
+    "points": 504,
+    "wins": 12,
     "sprint_wins": 2,
-    "podiums": 25,
-    "races": 27
+    "podiums": 26,
+    "races": 28
   },
   {
     "position": 2,
@@ -347,11 +347,11 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do C
     "driver_name": "Yohan",
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 400,
+    "points": 418,
     "wins": 7,
     "sprint_wins": 3,
-    "podiums": 20,
-    "races": 27
+    "podiums": 21,
+    "races": 28
   }
 ]
 ```
@@ -365,17 +365,17 @@ Os valores abaixo são do estado atual dos dados (temporada 2026, até o GP do C
     "position": 1,
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 699,
-    "wins": 11,
-    "podiums": 31
+    "points": 736,
+    "wins": 12,
+    "podiums": 32
   },
   {
     "position": 2,
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 562,
+    "points": 580,
     "wins": 7,
-    "podiums": 22
+    "podiums": 23
   }
 ]
 ```
@@ -467,7 +467,7 @@ Cada punição precisa apontar para um `driver_id` com Sessão disputada na temp
 ### 7. Chance de Título dos Pilotos (2026)
 `GET /load/2026/prediction/drivers`
 
-Valores após o GP do Catar, com 1 Corrida pendente (os 3 primeiros da lista):
+Valores após o GP de Abu Dhabi, com a temporada encerrada (os 3 primeiros da lista):
 
 ```json
 [
@@ -477,12 +477,12 @@ Valores após o GP do Catar, com 1 Corrida pendente (os 3 primeiros da lista):
     "driver_name": "Matheus",
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 479,
+    "points": 504,
     "max_points": 504,
     "status": "Campeao",
     "championship_probability": 100.0,
-    "expected_points": 499.9,
-    "probability_reason": "Nenhum rival alcança mais os seus 479 pontos: o mais próximo, Yohan, chega a no máximo 425."
+    "expected_points": 504.0,
+    "probability_reason": "Terminou a temporada em 1º, com 504 pontos."
   },
   {
     "position": 2,
@@ -490,35 +490,35 @@ Valores após o GP do Catar, com 1 Corrida pendente (os 3 primeiros da lista):
     "driver_name": "Yohan",
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 400,
-    "max_points": 425,
+    "points": 418,
+    "max_points": 418,
     "status": "Eliminado",
     "championship_probability": 0.0,
-    "expected_points": 417.1,
-    "probability_reason": "Mesmo vencendo a única Sessão pendente, chega a no máximo 425 pontos, abaixo dos 479 de Matheus."
+    "expected_points": 418.0,
+    "probability_reason": "Terminou em 2º, 86 pontos atrás de Matheus."
   },
   {
     "position": 3,
-    "driver_id": 8,
-    "driver_name": "Douglas",
-    "team_id": 6,
-    "team_name": "Mercedes-AMG Petronas",
-    "points": 250,
-    "max_points": 275,
+    "driver_id": 3,
+    "driver_name": "Bryan",
+    "team_id": 2,
+    "team_name": "Scuderia Ferrari HP",
+    "points": 263,
+    "max_points": 263,
     "status": "Eliminado",
     "championship_probability": 0.0,
-    "expected_points": 260.5,
-    "probability_reason": "Mesmo vencendo a única Sessão pendente, chega a no máximo 275 pontos, abaixo dos 479 de Matheus."
+    "expected_points": 263.0,
+    "probability_reason": "Terminou em 3º, 241 pontos atrás de Matheus."
   }
 ]
 ```
 
-Matheus é `Campeao` pela matemática desde o GP de São Paulo: nem vencendo a única Corrida pendente Yohan passa dos 479 pontos dele.
+Matheus é `Campeao` pela matemática desde o GP de São Paulo. Sem Sessão pendente, `max_points` e `expected_points` ficam iguais a `points`, e o Motivo diz a posição final.
 
 ### 8. Chance de Título dos Construtores (2026)
 `GET /load/2026/prediction/teams`
 
-Valores após o GP do Catar (os 2 primeiros da lista):
+Valores após o GP de Abu Dhabi (os 2 primeiros da lista):
 
 ```json
 [
@@ -526,28 +526,28 @@ Valores após o GP do Catar (os 2 primeiros da lista):
     "position": 1,
     "team_id": 7,
     "team_name": "Visa Cash App Racing Bulls",
-    "points": 699,
-    "max_points": 742,
+    "points": 736,
+    "max_points": 736,
     "status": "Campeao",
     "championship_probability": 100.0,
-    "expected_points": 729.0,
-    "probability_reason": "Nenhuma equipe alcança mais os seus 699 pontos: a mais próxima, Red Bull, chega a no máximo 605."
+    "expected_points": 736.0,
+    "probability_reason": "Terminou a temporada em 1º, com 736 pontos."
   },
   {
     "position": 2,
     "team_id": 1,
     "team_name": "Red Bull",
-    "points": 562,
-    "max_points": 605,
+    "points": 580,
+    "max_points": 580,
     "status": "Eliminado",
     "championship_probability": 0.0,
-    "expected_points": 585.6,
-    "probability_reason": "Mesmo fazendo 1º e 2º na única Sessão pendente, chega a no máximo 605 pontos, abaixo dos 699 da Visa Cash App Racing Bulls."
+    "expected_points": 580.0,
+    "probability_reason": "Terminou em 2º, 156 pontos atrás da Visa Cash App Racing Bulls."
   }
 ]
 ```
 
-A Visa Cash App Racing Bulls é `Campeao` de Construtores pela matemática desde o GP de Las Vegas: nem com 1º e 2º na única Corrida pendente a Red Bull passa dos 699 pontos dela.
+A Visa Cash App Racing Bulls é `Campeao` de Construtores pela matemática desde o GP de Las Vegas e terminou a temporada 156 pontos à frente da Red Bull.
 
 ## Estrutura do Projeto
 
